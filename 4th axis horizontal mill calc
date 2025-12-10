@@ -1,0 +1,46 @@
+/**
+ * Rotates a 3D point (x, y, z) around the Y-axis
+ * about a customizable center, with optional Z-shift.
+ *
+ * @param {number} x        Original X coordinate
+ * @param {number} y        Original Y coordinate
+ * @param {number} z        Original Z coordinate
+ * @param {number} angleDeg Angle of rotation in degrees
+ * @param {number} centerX  Center of rotation X
+ * @param {number} centerY  Center of rotation Y (kept for completeness)
+ * @param {number} centerZ  Center of rotation Z
+ * @param {number} shiftZ   Optional Z shift (can be 0 or left blank)
+ * @return {Array}          Rotated point as {newX, newY, newZ}
+ * @customfunction
+ */
+function ROTATE_Y_AXIS(x, y, z, angleDeg, centerX, centerY, centerZ, shiftZ) {
+  // Handle missing optional shiftZ
+  if (shiftZ === null || shiftZ === "" || typeof shiftZ === "undefined") {
+    shiftZ = 0;
+  }
+
+  var angleRad = angleDeg * Math.PI / 180.0;
+
+  // Translate point relative to rotation center
+  var translatedX = x - centerX;
+  var translatedZ = z - centerZ;
+
+  // Rotate around Y-axis
+  var newX = Math.cos(angleRad) * translatedX - Math.sin(angleRad) * translatedZ;
+  var newZ = Math.sin(angleRad) * translatedX + Math.cos(angleRad) * translatedZ;
+
+  // Translate back
+  newX += centerX;
+  newZ += centerZ;
+
+  // Apply optional Z shift
+  newZ += shiftZ;
+
+  // Round to 4 decimals (like your Python version)
+  newX = Math.round(newX * 10000) / 10000;
+  var newY = Math.round(y * 10000) / 10000; // Y is unchanged
+  newZ = Math.round(newZ * 10000) / 10000;
+
+  // Return as a 1×3 range: {X, Y, Z} across three columns
+  return [[newX, newY, newZ]];
+}
